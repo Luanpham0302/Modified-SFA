@@ -12,10 +12,13 @@ class ImageCaptioner(nn.Module):
     """Generate image descriptions using Gemini."""
 
     PROMPT = (
-        "In one English sentence of at most 40 words, describe visible "
-        "lesions in this breast ultrasound image by count, relative image "
-        "position, size, shape, margins, echogenicity, texture and contrast "
-        "when clear, stating if none are clearly visible and avoiding diagnosis."
+        "Describe the visible objects or regions of interest in the input "
+        "image for segmentation, including their identity, number, relative "
+        "location, relative size, shape, and boundary characteristics. "
+        "Use only directly observable features, omit uncertain attributes, "
+        "and avoid speculation or diagnosis. "
+        "Return exactly one concise English sentence without additional "
+        "explanations."
     )
 
     def __init__(
